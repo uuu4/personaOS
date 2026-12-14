@@ -171,11 +171,11 @@
       "title": "Quantum Voting Protocol for Centralized and Distributed Voting Based on Phase-Flip Counting",
       "authors": "A. E. Aydın, A. Daşkın",
       "venue": "IET Quantum Communication",
-      "status": "accepted",
-      "year": 2025,
+      "status": "published",
+      "year": 2026,
       "blurb": "anonymous voting where each vote is a phase flip on an entangled state, and interference does the tallying instead of counting one by one.",
-      "link": "https://arxiv.org/abs/2510.15243",
-      "linkLabel": "arXiv"
+      "link": "https://doi.org/10.1049/qtc2.70047",
+      "linkLabel": "paper"
     },
     {
       "id": "w-ha",
