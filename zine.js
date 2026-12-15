@@ -772,14 +772,14 @@ function restartOS() {
 /* ── desktop: draggable sticky note ── */
 function initDesktop() {
   const st = $('#sticky'), os = $('#os'); let ox = 0, oy = 0;
-  st.addEventListener('pointerdown', e => { if (mobile() || e.target.closest('button')) return; const r = st.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; st.setPointerCapture(e.pointerId); st.classList.add('drag');
+  st.addEventListener('pointerdown', e => { if (mobile() || e.target.closest('button, a')) return; const r = st.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; st.setPointerCapture(e.pointerId); st.classList.add('drag');
     const mv = ev => { st.style.right = 'auto'; st.style.left = Math.min(innerWidth - 80, Math.max(0, ev.clientX - ox)) + 'px'; st.style.top = Math.min(innerHeight - TB - 60, Math.max(0, ev.clientY - oy)) + 'px'; };
     const up = () => { st.classList.remove('drag'); st.removeEventListener('pointermove', mv); st.removeEventListener('pointerup', up); }; st.addEventListener('pointermove', mv); st.addEventListener('pointerup', up); });
   st.addEventListener('keydown', e => { const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (!k) return; e.preventDefault(); const r = st.getBoundingClientRect(); st.style.right = 'auto'; st.style.left = (r.left + k[0]) + 'px'; st.style.top = (r.top + k[1]) + 'px'; });
 }
 function renderSticky() {
   const paras = String(D.note || '').trim().split(/\n{2,}/), note = (paras.length > 1 ? paras.slice(1) : paras).join('\n\n').trim();
-  $('#sticky-text').textContent = note; $('#sticky-edit').hidden = !isAdmin(); $('#sticky').hidden = !note && !isAdmin();
+  $('#sticky-text').innerHTML = note.split(/(https?:\/\/[^\s<>"']+)/).map((t, i) => i % 2 ? `<a href="${safeHref(t)}" target="_blank" rel="noopener noreferrer">${esc(t.replace(/^https?:\/\//, '')).replace(/\//g, '/<wbr>')}</a>` : esc(t)).join(''); $('#sticky-edit').hidden = !isAdmin(); $('#sticky').hidden = !note && !isAdmin();
 }
 
 /* ── desktop pet: tiny teal blob, walks along the taskbar edge ── */

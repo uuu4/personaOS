@@ -39,6 +39,7 @@ body.scan::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9
 .sticky::before{content:"";position:absolute;top:-10px;left:50%;width:44px;height:16px;margin-left:-22px;background:rgba(31,122,140,.85);border:2px solid #000}
 .sticky.drag{cursor:grabbing;box-shadow:10px 10px 0 #000;transform:none}
 body.hacker .sticky{background:#003300;color:#00ff41;border-color:#00ff41}
+.sticky a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;cursor:pointer}
 #pet-layer{position:fixed;left:0;right:0;bottom:var(--tb-h);height:60px;z-index:405;pointer-events:none}
 #pet{position:absolute;bottom:0;left:200px;image-rendering:pixelated;pointer-events:auto;cursor:var(--cur-p);left:0}
 
